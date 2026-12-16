@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOME DO SEU JOGO</title>
+  <title>Mundo Livre 2</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -14,7 +14,7 @@
       padding: 20px;
     }
     .container {
-      max-width: 820px;
+      max-width: 900px;
       margin: 40px auto;
       background: #181b20;
       padding: 32px;
@@ -34,15 +34,20 @@
     p { color: #b0b3b8; margin-bottom: 20px; font-size: 1.05rem; }
     .galeria {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
       margin: 24px 0;
     }
     .galeria img {
       width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 8px;
       border: 1px solid #2a2f3a;
       object-fit: cover;
+      transition: transform 0.2s;
+    }
+    .galeria img:hover {
+      transform: scale(1.02);
     }
     .btn-download {
       display: inline-block;
@@ -68,28 +73,27 @@
 <body>
   <div class="container">
     <span class="tag">Em Desenvolvimento • Protótipo</span>
-    <h1>NOME DO SEU JOGO</h1>
+    <h1>Mundo Livre 2</h1>
     <p>
-      Escreva aqui uma descrição curta sobre o seu jogo, a ideia principal e o que você está construindo no Blender e na Godot.
+      Explore um mundo aberto em construção! Projeto indie desenvolvido com Godot e Blender, trazendo cenários próprios, exploração e novas mecânicas a cada atualização.
     </p>
 
-    <!-- Coloque os prints do seu jogo ou renders do Blender na mesma pasta com esses nomes -->
     <div class="galeria">
-      <img src="loading1.png" alt="Print 1 do jogo">
-      <img src="loading2.png" alt="Print 2 do jogo">
-      <img src="loading3.png" alt="Print 2 do jogo">
-      <img src="loading4.png" alt="Print 1 do jogo">
-      <img src="loading5.png" alt="Print 2 do jogo">
-      <img src="loading6.png" alt="Print 2 do jogo">
+      <img src="loading1.png" alt="Tela de carregamento 1 - Mundo Livre 2">
+      <img src="loading2.png" alt="Tela de carregamento 2 - Mundo Livre 2">
+      <img src="loading3.png" alt="Tela de carregamento 3 - Mundo Livre 2">
+      <img src="loading4.png" alt="Tela de carregamento 4 - Mundo Livre 2">
+      <img src="loading5.png" alt="Tela de carregamento 5 - Mundo Livre 2">
+      <img src="loading6.png" alt="Tela de carregamento 6 - Mundo Livre 2">
     </div>
 
-    <!-- Substitua o # pelo link compartilhado do Google Drive -->
+    <!-- Substitua COLE_AQUI_O_LINK_DO_GOOGLE_DRIVE pelo link público do seu arquivo .zip -->
     <a href="COLE_AQUI_O_LINK_DO_GOOGLE_DRIVE" target="_blank" class="btn-download">
       ⬇ Baixar Versão de Teste (Windows)
     </a>
 
     <div class="info">
-      Desenvolvido por <strong>SEU NOME / ESTÚDIO</strong> • Feito com Godot & Blender
+      Desenvolvido por <strong>reddarkness1780</strong> • Feito com Godot & Blender
     </div>
   </div>
 </body>
