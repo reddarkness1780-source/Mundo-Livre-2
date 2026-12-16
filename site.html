@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOME DO SEU JOGO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f1115;
+      color: #e4e6eb;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      background: #181b20;
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid #2a2f3a;
+    }
+    h1 { font-size: 2.2rem; color: #ffffff; margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    p { color: #b0b3b8; margin-bottom: 20px; font-size: 1.05rem; }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .galeria img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #2a2f3a;
+      object-fit: cover;
+    }
+    .btn-download {
+      display: inline-block;
+      background: #10b981;
+      color: #091510;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+    .btn-download:hover { background: #34d399; }
+    .info {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #2a2f3a;
+      font-size: 0.9rem;
+      color: #8a8d91;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="tag">Em Desenvolvimento • Protótipo</span>
+    <h1>NOME DO SEU JOGO</h1>
+    <p>
+      Escreva aqui uma descrição curta sobre o seu jogo, a ideia principal e o que você está construindo no Blender e na Godot.
+    </p>
+
+    <!-- Coloque os prints do seu jogo ou renders do Blender na mesma pasta com esses nomes -->
+    <div class="galeria">
+      <img src="print1.png" alt="Print 1 do jogo">
+      <img src="print2.png" alt="Print 2 do jogo">
+    </div>
+
+    <!-- Substitua o # pelo link compartilhado do Google Drive -->
+    <a href="COLE_AQUI_O_LINK_DO_GOOGLE_DRIVE" target="_blank" class="btn-download">
+      ⬇ Baixar Versão de Teste (Windows)
+    </a>
+
+    <div class="info">
+      Desenvolvido por <strong>SEU NOME / ESTÚDIO</strong> • Feito com Godot & Blender
+    </div>
+  </div>
+</body>
+</html>
