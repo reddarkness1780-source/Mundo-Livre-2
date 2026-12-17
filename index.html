@@ -3,230 +3,325 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101812">
-  <meta name="description" content="Mundo Livre 2 — um projeto indie de exploração e construção em desenvolvimento.">
-  <title>Mundo Livre 2 — Um mundo em construção</title>
+  <meta name="theme-color" content="#101914">
+  <meta name="description" content="Mundo Livre 2 — um projeto independente de exploração e sobrevivência, desenvolvido com Godot e Blender.">
+  <title>Mundo Livre 2 | Um mundo em construção</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #101812;
-      --panel: rgba(24, 35, 27, .88);
-      --panel-solid: #18231b;
-      --text: #f1f1e8;
-      --muted: #b6c0b2;
-      --green: #b8d68b;
-      --green-dark: #263c2b;
-      --line: rgba(211, 226, 190, .15);
+      --bg: #101914;
+      --panel: #17231c;
+      --panel-2: #1d2c23;
+      --line: rgba(207, 226, 207, .13);
+      --text: #edf4e9;
+      --muted: #b3c2b3;
+      --green: #9bc58b;
+      --green-strong: #c1dfa9;
+      --gold: #d7bd82;
+      --max: 1120px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(ellipse at 15% 0%, rgba(101, 139, 76, .22), transparent 38rem),
-        radial-gradient(ellipse at 90% 35%, rgba(74, 111, 76, .13), transparent 32rem),
+        radial-gradient(ellipse at 75% 0%, rgba(91, 129, 83, .20), transparent 36rem),
+        radial-gradient(ellipse at 0% 38%, rgba(58, 93, 67, .12), transparent 32rem),
         var(--bg);
       line-height: 1.65;
     }
     a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
     .topbar {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 25px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 22px 0;
     }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .04em; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
     .brand-mark {
-      width: 37px; height: 37px; border-radius: 12px;
-      display: grid; place-items: center;
-      color: #152018; background: var(--green);
-      font-size: 20px; box-shadow: 0 5px 22px rgba(184, 214, 139, .18);
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(193,223,169,.35); border-radius: 12px;
+      color: var(--green-strong); background: rgba(155,197,139,.10); font-size: 20px;
     }
-    .top-link { color: var(--muted); text-decoration: none; font-size: .92rem; }
-    .top-link:hover { color: var(--green); }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; transition: color .2s; }
+    nav a:hover { color: var(--green-strong); }
     .hero {
-      width: min(1120px, calc(100% - 40px));
-      margin: 34px auto 0;
-      min-height: 440px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background:
-        linear-gradient(90deg, rgba(13, 22, 15, .97) 0%, rgba(13, 22, 15, .88) 48%, rgba(13, 22, 15, .25) 100%),
-        radial-gradient(ellipse at 78% 60%, #597a49 0%, #2c4931 27%, #1b3022 58%, #152219 100%);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+      min-height: 510px; display: grid; align-items: center;
+      grid-template-columns: 1.05fr .95fr; gap: 48px; padding: 66px 0 76px;
     }
-    .hero::before, .hero::after {
-      content: ""; position: absolute; pointer-events: none; border-radius: 50%;
-      border: 1px solid rgba(220, 238, 194, .12);
-    }
-    .hero::before { width: 460px; height: 460px; right: 4%; top: -100px; }
-    .hero::after { width: 340px; height: 340px; right: 10%; top: -40px; }
-    .hero-art {
-      position: absolute; right: 5%; bottom: -2px; width: 43%; height: 82%; opacity: .9;
-      background: linear-gradient(145deg, transparent 35%, rgba(185, 214, 139, .09) 35% 36%, transparent 36%),
-        linear-gradient(160deg, transparent 42%, rgba(12, 25, 16, .45) 42% 100%);
-      clip-path: polygon(0 100%, 13% 64%, 25% 76%, 43% 35%, 55% 56%, 72% 17%, 100% 70%, 100% 100%);
-      background-color: rgba(153, 190, 111, .22);
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 64px clamp(28px, 7vw, 76px); }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 7px 13px; margin-bottom: 22px;
-      border: 1px solid rgba(184, 214, 139, .28); border-radius: 999px;
-      color: var(--green); background: rgba(30, 50, 33, .65);
-      text-transform: uppercase; letter-spacing: .11em; font-size: .72rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 9px; color: var(--green-strong);
+      text-transform: uppercase; letter-spacing: .15em; font-size: .73rem; font-weight: 800;
+      margin-bottom: 20px;
     }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-    h1 { max-width: 600px; font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: .99; letter-spacing: -.055em; }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--green); }
+    h1 { font-size: clamp(3rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.065em; max-width: 700px; }
     h1 span { color: var(--green); }
-    .hero p { max-width: 510px; margin-top: 23px; color: #d0d8c9; font-size: clamp(1rem, 2vw, 1.12rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+    .hero-copy { color: var(--muted); font-size: 1.08rem; max-width: 570px; margin: 24px 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; }
     .button {
-      min-height: 49px; padding: 12px 21px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      text-decoration: none; font-weight: 800; transition: transform .18s, background .18s, border-color .18s;
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      min-height: 48px; padding: 0 21px; border-radius: 10px; font-weight: 750;
+      text-decoration: none; transition: transform .2s, background .2s, border-color .2s;
     }
     .button:hover { transform: translateY(-2px); }
-    .button-primary { color: #172116; background: var(--green); box-shadow: 0 8px 26px rgba(184, 214, 139, .15); }
-    .button-primary:hover { background: #c9e4a0; }
-    .button-secondary { color: var(--text); border: 1px solid rgba(235, 243, 225, .24); background: rgba(255,255,255,.04); }
-    .button-secondary:hover { border-color: rgba(184, 214, 139, .6); }
-    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .section { padding: 76px 0 0; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
-    .kicker { color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 800; }
-    h2 { margin-top: 7px; font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.035em; line-height: 1.15; }
-    .section-heading p { max-width: 390px; color: var(--muted); font-size: .94rem; }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .feature {
-      min-height: 180px; padding: 24px; border-radius: 18px;
-      border: 1px solid var(--line); background: var(--panel);
+    .button-primary { background: var(--green-strong); color: #172319; }
+    .button-primary:hover { background: #d3e8c0; }
+    .button-quiet { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .button-quiet:hover { border-color: rgba(193,223,169,.5); }
+    .hero-art {
+      min-height: 360px; position: relative; overflow: hidden; border-radius: 24px;
+      border: 1px solid var(--line); background: linear-gradient(145deg, #293d2e, #17251d 68%);
+      box-shadow: 0 28px 80px rgba(0,0,0,.28);
+      display: flex; align-items: end; padding: 24px;
     }
-    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--green-dark); color: var(--green); font-size: 19px; }
-    .feature h3 { margin-top: 18px; font-size: 1.08rem; }
-    .feature p { margin-top: 7px; color: var(--muted); font-size: .9rem; }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(1px);
+      background: rgba(174, 205, 139, .12);
+    }
+    .hero-art::before { width: 300px; height: 300px; top: -100px; right: -70px; }
+    .hero-art::after { width: 220px; height: 220px; bottom: -125px; left: -45px; }
+    .art-sun { position: absolute; width: 118px; height: 118px; border-radius: 50%; background: #d6c58f; opacity: .85; top: 55px; right: 76px; box-shadow: 0 0 80px rgba(214,197,143,.22); }
+    .hill { position: absolute; bottom: 75px; border-radius: 50% 50% 0 0; transform: rotate(-8deg); }
+    .hill-one { width: 520px; height: 190px; left: -70px; background: #536f4d; }
+    .hill-two { width: 480px; height: 155px; right: -120px; bottom: 44px; background: #344d39; transform: rotate(9deg); }
+    .hill-three { width: 600px; height: 110px; left: -50px; bottom: -25px; background: #22372a; transform: rotate(2deg); }
+    .art-caption { position: relative; z-index: 2; max-width: 260px; }
+    .art-caption small { display: block; color: #d1dfc8; letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; font-weight: 800; }
+    .art-caption strong { display: block; font-size: 1.35rem; line-height: 1.2; margin-top: 7px; }
+    section { padding: 66px 0; }
+    .section-head { max-width: 680px; margin-bottom: 28px; }
+    .section-kicker { color: var(--green); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; margin-bottom: 9px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.04em; line-height: 1.1; }
+    .section-intro { color: var(--muted); margin-top: 13px; }
+    .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .about-card {
+      background: linear-gradient(145deg, rgba(29,44,35,.94), rgba(23,35,28,.9));
+      border: 1px solid var(--line); border-radius: 16px; padding: 23px;
+    }
+    .card-icon { font-size: 1.45rem; margin-bottom: 13px; }
+    .about-card h3 { font-size: 1.04rem; margin-bottom: 7px; }
+    .about-card p { color: var(--muted); font-size: .93rem; }
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .shot { overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: #202b22; }
-    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s; }
+    .shot {
+      overflow: hidden; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--panel); aspect-ratio: 16 / 9;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
     .shot:hover img { transform: scale(1.035); }
+    .support {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto;
+      gap: 30px; align-items: center; padding: 36px;
+      border: 1px solid rgba(193,223,169,.22); border-radius: 22px;
+      background: linear-gradient(115deg, rgba(49,75,52,.72), rgba(25,42,31,.92));
+    }
+    .support::after {
+      content: "✦"; position: absolute; right: 30%; top: -60px;
+      color: rgba(193,223,169,.08); font-size: 230px; line-height: 1;
+      pointer-events: none;
+    }
+    .support-copy { position: relative; z-index: 1; max-width: 700px; }
+    .support-copy p { color: #c4d0c1; margin-top: 13px; }
+    .support-note { color: #d8e4d3; font-size: .84rem; margin-top: 14px; }
+    .support-mark { position: relative; z-index: 1; font-size: 3.4rem; color: var(--green-strong); padding: 0 15px; }
+    .support-status {
+      display: inline-block; margin-top: 18px; padding: 7px 11px; border-radius: 999px;
+      border: 1px solid rgba(215,189,130,.28); color: #e4d3a8; background: rgba(215,189,130,.08);
+      font-size: .78rem; font-weight: 700;
+    }
+    .pix-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 20px; padding: 12px; border: 1px solid var(--line);
+      border-radius: 12px; background: rgba(10, 20, 13, .28);
+    }
+    .pix-key {
+      flex: 1 1 260px; min-width: 0; color: var(--green-strong);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .88rem; overflow-wrap: anywhere;
+    }
+    .pix-copy {
+      border: 0; cursor: pointer; font: inherit;
+    }
+    .pix-feedback { min-height: 1.4em; margin-top: 8px; color: var(--green-strong); font-size: .85rem; }
     .download-panel {
-      margin-top: 76px; padding: clamp(28px, 5vw, 48px);
-      display: flex; align-items: center; justify-content: space-between; gap: 28px;
-      border: 1px solid rgba(184, 214, 139, .24); border-radius: 22px;
-      background: linear-gradient(115deg, rgba(43, 65, 43, .92), rgba(24, 35, 27, .96));
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
     }
-    .download-panel h2 { margin-top: 6px; }
-    .download-panel p { margin-top: 10px; color: #c1cbbb; max-width: 580px; }
-    .download-note { display: block; margin-top: 10px; color: #9eae9a; font-size: .78rem; }
-    footer {
-      width: min(1120px, calc(100% - 40px)); margin: 55px auto 0; padding: 24px 0 32px;
-      display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
-      border-top: 1px solid var(--line); color: #8e9b8d; font-size: .83rem;
-    }
-    footer strong { color: #c6d0bf; }
+    .download-panel p { color: var(--muted); margin-top: 7px; }
+    footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: #91a293; font-size: .86rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner strong { color: var(--text); }
     @media (max-width: 760px) {
-      .hero { min-height: 470px; }
-      .hero-art { width: 70%; height: 55%; right: -12%; opacity: .45; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .feature { min-height: auto; }
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-      .section-heading { display: block; }
-      .section-heading p { margin-top: 12px; }
-      .download-panel { align-items: flex-start; flex-direction: column; }
+      .topbar { align-items: flex-start; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: flex-end; }
+      nav a { font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 48px 0 58px; }
+      .hero-art { min-height: 290px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .support { grid-template-columns: 1fr; padding: 27px; }
+      .support-mark { display: none; }
+      .download-panel, .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-    @media (max-width: 440px) {
-      .topbar, main, footer, .hero { width: min(100% - 28px, 1120px); }
-      .hero { margin-top: 18px; border-radius: 21px; }
-      .hero-content { padding: 48px 23px; }
+    @media (max-width: 420px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .topbar { flex-direction: column; }
+      nav { justify-content: flex-start; }
       .gallery { grid-template-columns: 1fr; }
-      .top-link { font-size: .82rem; }
+      .hero-art { min-height: 250px; }
+      .download-panel { padding: 22px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="wrap topbar">
     <a class="brand" href="#inicio" aria-label="Mundo Livre 2 - início">
-      <span class="brand-mark">✦</span><span>MUNDO LIVRE 2</span>
+      <span class="brand-mark">✦</span>
+      <span>MUNDO LIVRE 2</span>
     </a>
-    <a class="top-link" href="#sobre">Conheça o projeto <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">O projeto</a>
+      <a href="#galeria">Imagens</a>
+      <a href="#apoie">Apoie</a>
+      <a href="#download">Download</a>
+    </nav>
   </header>
 
-  <section class="hero" id="inicio">
-    <div class="hero-art" aria-hidden="true"></div>
-    <div class="hero-content">
-      <div class="eyebrow">Projeto indie · Em desenvolvimento</div>
-      <h1>Um mundo para <span>explorar.</span></h1>
-      <p>Um projeto independente feito com Godot e Blender, construído aos poucos com cenários próprios, exploração e ideias que ganham vida a cada etapa.</p>
-      <div class="actions">
-        <a class="button button-primary" href="https://drive.google.com/file/d/1rYaHt4jIXmLx0gt6QW4bznX9Md-6Tg3Q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">↓ Baixar versão de teste</a>
-        <a class="button button-secondary" href="#sobre">Ver o projeto <span aria-hidden="true">↓</span></a>
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <div class="eyebrow">Projeto independente • Em desenvolvimento</div>
+        <h1>Um mundo para <span>descobrir.</span></h1>
+        <p class="hero-copy">
+          Mundo Livre 2 é um projeto independente de exploração e sobrevivência.
+          Um mundo aberto em construção, criado aos poucos com cenários próprios,
+          criaturas, construções e novas possibilidades.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="https://drive.google.com/file/d/1rYaHt4jIXmLx0gt6QW4bznX9Md-6Tg3Q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">↓ Baixar versão de teste</a>
+          <a class="button button-quiet" href="#sobre">Conhecer o projeto</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustração abstrata de colinas verdes ao pôr do sol">
+        <div class="art-sun"></div>
+        <div class="hill hill-one"></div>
+        <div class="hill hill-two"></div>
+        <div class="hill hill-three"></div>
+        <div class="art-caption">
+          <small>Explore • Construa • Descubra</small>
+          <strong>O mundo ainda está sendo escrito.</strong>
+        </div>
       </div>
     </div>
-  </section>
 
-  <main>
-    <section class="section" id="sobre">
-      <div class="section-heading">
-        <div><div class="kicker">Sobre o jogo</div><h2>Feito peça por peça.</h2></div>
-        <p>Mundo Livre 2 é um projeto em evolução. Esta página reúne algumas imagens do desenvolvimento e disponibiliza uma versão de teste para Windows.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">⌁</div>
-          <h3>Um mundo em construção</h3>
-          <p>Cenários e ambientes criados para dar forma a um mundo próprio.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">◇</div>
-          <h3>Exploração livre</h3>
-          <p>Um espaço para descobrir, experimentar e construir sua própria jornada.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true">⚒</div>
-          <h3>Desenvolvimento autoral</h3>
-          <p>Projeto indie desenvolvido com Godot e Blender, com modelos e sistemas próprios.</p>
-        </article>
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Sobre o jogo</div>
+          <h2>Feito com curiosidade, paciência e muitas ideias.</h2>
+          <p class="section-intro">
+            O Mundo Livre 2 é desenvolvido de forma independente com Godot e Blender.
+            A proposta é criar um lugar próprio para explorar, construir e encontrar
+            pequenas surpresas pelo caminho.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <div class="card-icon">🌿</div>
+            <h3>Um mundo vivo</h3>
+            <p>Terrenos, biomas, clima e natureza fazem parte de um mundo procedural em evolução.</p>
+          </article>
+          <article class="about-card">
+            <div class="card-icon">🪵</div>
+            <h3>Construir e criar</h3>
+            <p>Peças modulares, ferramentas e sistemas próprios para transformar o ambiente.</p>
+          </article>
+          <article class="about-card">
+            <div class="card-icon">✨</div>
+            <h3>Descobertas</h3>
+            <p>Criaturas, exploração e mecânicas novas dão personalidade a cada aventura.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="galeria">
-      <div class="section-heading">
-        <div><div class="kicker">Bastidores</div><h2>Imagens do projeto.</h2></div>
-        <p>Alguns registros visuais do Mundo Livre 2.</p>
-      </div>
-      <div class="gallery">
-        <figure class="shot"><img src="loading1.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 1" loading="lazy"></figure>
-        <figure class="shot"><img src="loading2.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 2" loading="lazy"></figure>
-        <figure class="shot"><img src="loading3.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 3" loading="lazy"></figure>
-        <figure class="shot"><img src="loading4.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 4" loading="lazy"></figure>
-        <figure class="shot"><img src="loading5.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 5" loading="lazy"></figure>
-        <figure class="shot"><img src="loading6.png" alt="Imagem de desenvolvimento do Mundo Livre 2 — 6" loading="lazy"></figure>
+    <section id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Registros do desenvolvimento</div>
+          <h2>Um pouco desse mundo.</h2>
+          <p class="section-intro">Imagens do projeto e de seus momentos de desenvolvimento.</p>
+        </div>
+        <div class="gallery">
+          <div class="shot"><img src="loading1.png" alt="Imagem 1 do Mundo Livre 2" loading="lazy"></div>
+          <div class="shot"><img src="loading2.png" alt="Imagem 2 do Mundo Livre 2" loading="lazy"></div>
+          <div class="shot"><img src="loading3.png" alt="Imagem 3 do Mundo Livre 2" loading="lazy"></div>
+          <div class="shot"><img src="loading4.png" alt="Imagem 4 do Mundo Livre 2" loading="lazy"></div>
+          <div class="shot"><img src="loading5.png" alt="Imagem 5 do Mundo Livre 2" loading="lazy"></div>
+          <div class="shot"><img src="loading6.png" alt="Imagem 6 do Mundo Livre 2" loading="lazy"></div>
+        </div>
       </div>
     </section>
 
-    <section class="download-panel" id="download">
-      <div>
-        <div class="kicker">Experimente</div>
-        <h2>Entre nesse mundo.</h2>
-        <p>A versão de teste para Windows está disponível pelo link abaixo. Como o jogo ainda está em desenvolvimento, você poderá encontrar mudanças e ajustes nas próximas versões.</p>
-        <span class="download-note">Windows · Versão de teste · Projeto em desenvolvimento</span>
+    <section id="apoie">
+      <div class="wrap">
+        <div class="support">
+          <div class="support-copy">
+            <div class="section-kicker">Apoio voluntário</div>
+            <h2>Ajude este mundo a continuar crescendo.</h2>
+            <p>
+              Mundo Livre 2 é — e continuará sendo — um projeto gratuito.
+              Se você gosta do que está sendo criado e quiser contribuir para que
+              mais tempo possa ser dedicado ao desenvolvimento, seu apoio será muito bem-vindo.
+            </p>
+            <p class="support-note">Apoiar é totalmente opcional. Ninguém precisa contribuir para jogar,
+              e as doações não dão vantagens dentro do jogo.</p>
+            <span class="support-status">PIX disponível • contribuição voluntária</span>
+            <div class="pix-box">
+              <span class="pix-key" id="pix-key">b0a9a893-8839-4be0-8f94-e5daf31da6e0</span>
+              <button class="button button-primary pix-copy" id="copy-pix" type="button">Copiar PIX</button>
+            </div>
+            <p class="pix-feedback" id="pix-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="support-mark" aria-hidden="true">♡</div>
+        </div>
       </div>
-      <a class="button button-primary" href="https://drive.google.com/file/d/1rYaHt4jIXmLx0gt6QW4bznX9Md-6Tg3Q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">↓ Fazer download</a>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download-panel">
+          <div>
+            <div class="section-kicker">Experimente</div>
+            <h2>Conheça o Mundo Livre 2.</h2>
+            <p>Versão de teste para Windows. O projeto continua em desenvolvimento.</p>
+          </div>
+          <a class="button button-primary" href="https://drive.google.com/file/d/1rYaHt4jIXmLx0gt6QW4bznX9Md-6Tg3Q/view?usp=drive_link" target="_blank" rel="noopener noreferrer">↓ Baixar para Windows</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>© Mundo Livre 2</span>
-    <span>Desenvolvido por <strong>reddarkness1780</strong> · Godot &amp; Blender</span>
+    <div class="wrap footer-inner">
+      <div><strong>Mundo Livre 2</strong><br>Um projeto independente feito com Godot &amp; Blender.</div>
+      <div>Desenvolvido por <strong>reddarkness1780</strong></div>
+    </div>
   </footer>
+
+  <script>
+    const copyPixButton = document.getElementById("copy-pix");
+    const pixKey = document.getElementById("pix-key").textContent.trim();
+    const pixFeedback = document.getElementById("pix-feedback");
+
+    copyPixButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pixKey);
+        pixFeedback.textContent = "Chave PIX copiada! Obrigado pelo apoio. ♡";
+      } catch (error) {
+        pixFeedback.textContent = "Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
+      }
+    });
+  </script>
 </body>
 </html>
